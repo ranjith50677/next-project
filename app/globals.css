@@ -1,0 +1,274 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f7f8fa;
+  --foreground: #17211d;
+  --muted: #64736c;
+  --line: #e4e9e6;
+  --green: #176b4d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.site-header {
+  align-items: center;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  padding: 18px max(24px, calc((100% - 1040px) / 2));
+}
+
+.brand {
+  color: var(--green);
+  font-size: 21px;
+  font-weight: 750;
+  letter-spacing: -0.8px;
+}
+
+.nav-links {
+  align-items: center;
+  color: var(--muted);
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.nav-links a:hover,
+.text-link:hover {
+  color: var(--green);
+}
+
+.page-shell {
+  margin: 0 auto;
+  max-width: 760px;
+  padding: 52px 24px 80px;
+}
+
+.page-heading {
+  margin-bottom: 28px;
+}
+
+.eyebrow {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.page-heading h1,
+.form-card h1 {
+  font-size: clamp(30px, 5vw, 42px);
+  letter-spacing: -1.6px;
+  line-height: 1.1;
+  margin: 10px 0;
+}
+
+.page-heading p,
+.form-intro {
+  color: var(--muted);
+  line-height: 1.65;
+  margin: 0;
+}
+
+.post-list {
+  display: grid;
+  gap: 14px;
+}
+
+.post-card,
+.form-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 8px 26px rgb(22 48 36 / 4%);
+}
+
+.post-card {
+  padding: 22px 24px;
+}
+
+.post-meta {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-card h2 {
+  font-size: 20px;
+  letter-spacing: -0.4px;
+  margin: 12px 0 8px;
+}
+
+.post-content {
+  line-height: 1.7;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.form-card {
+  margin: 0 auto;
+  max-width: 460px;
+  padding: 30px;
+}
+
+.form-card h1 {
+  font-size: 32px;
+}
+
+.form-fields {
+  display: grid;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.form-fields label {
+  color: #34443c;
+  display: grid;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 7px;
+}
+
+.form-fields input,
+.form-fields textarea {
+  background: #fff;
+  border: 1px solid #d5ded9;
+  border-radius: 8px;
+  color: var(--foreground);
+  outline: none;
+  padding: 11px 12px;
+  width: 100%;
+}
+
+.form-fields input:focus,
+.form-fields textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgb(23 107 77 / 10%);
+}
+
+.form-fields textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.primary-button,
+.secondary-button {
+  align-items: center;
+  border-radius: 8px;
+  cursor: pointer;
+  display: inline-flex;
+  font-weight: 650;
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 16px;
+}
+
+.primary-button {
+  background: var(--green);
+  border: 1px solid var(--green);
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: #10583e;
+}
+
+.primary-button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.secondary-button {
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--foreground);
+}
+
+.form-footnote {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 20px 0 0;
+  text-align: center;
+}
+
+.text-link {
+  color: var(--green);
+  font-weight: 650;
+}
+
+.message {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--muted);
+  line-height: 1.6;
+  padding: 16px 18px;
+}
+
+.message-error {
+  background: #fff6f5;
+  border-color: #f0d2cf;
+  color: #9c342a;
+}
+
+.auth-message {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.create-actions {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .site-header {
+    padding: 16px 18px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .page-shell {
+    padding: 36px 16px 60px;
+  }
+
+  .form-card {
+    padding: 24px 20px;
+  }
+
+  .post-card {
+    padding: 19px;
+  }
+}
